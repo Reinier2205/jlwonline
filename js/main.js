@@ -12,6 +12,13 @@
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
 
+  // Site address included in every WhatsApp message so customers can find their way back
+  var SITE=(location.protocol.indexOf('http')===0 && !/^(localhost|127\.)/.test(location.hostname))?location.origin:'https://jlwonline.pages.dev';
+  var FOOT='\n\nSent from the JLW Plumbing website: '+SITE;
+  [].forEach.call(d.querySelectorAll('a[href^="https://wa.me/"]'),function(a){
+    a.href='https://wa.me/27812447205?text='+encodeURIComponent('Hi Cobus, I need a plumber.'+FOOT);
+  });
+
   // Contact form -> pre-filled WhatsApp message (nothing is stored)
   var f=d.getElementById('wa-form');
   if(f){
@@ -20,8 +27,9 @@
       var name=f.name.value.trim(), area=f.area.value.trim();
       [f.name,f.area].forEach(function(i){ i.classList.toggle('bad',!i.value.trim()); });
       if(!name||!area){ (name?f.area:f.name).focus(); return; }
-      var t='Hi JLW Plumbing, my name is '+name+'. I am in '+area+'.\nI need: '+f.type.value+'.';
+      var t='Hi Cobus, my name is '+name+'. I am in '+area+'.\nI need: '+f.type.value+'.';
       var m=f.msg.value.trim(); if(m) t+='\n'+m;
+      t+=FOOT;
       window.open('https://wa.me/27812447205?text='+encodeURIComponent(t),'_blank','noopener');
     });
     f.addEventListener('input',function(e){ e.target.classList.remove('bad'); });
