@@ -19,6 +19,12 @@
     a.href='https://wa.me/27812447205?text='+encodeURIComponent('Hi Cobus, I need a plumber.'+FOOT);
   });
 
+
+  // Service cards pre-select the matching option in the contact form
+  [].forEach.call(d.querySelectorAll('a[data-type]'),function(a){
+    a.addEventListener('click',function(){ var sel=d.querySelector('#wa-form select[name=type]'); if(sel) sel.value=a.getAttribute('data-type'); });
+  });
+
   // Contact form -> pre-filled WhatsApp message (nothing is stored)
   var f=d.getElementById('wa-form');
   if(f){
